@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyTrack | Money Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        if (localStorage.getItem("dailyTrackTheme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>DailyTrack 💜</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="todo.html">To-Do List</a>
+        <a href="tracker.html" class="active">Money Tracker</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main class="tracker-container">
+
+    <h2>Money Tracker 💰</h2>
+    <p>Manage your money and build better saving habits!</p>
+
+    <section class="tracker-card">
+        <h3>My Monthly Budget</h3>
+
+        <input type="number" id="budgetInput"
+               placeholder="Enter monthly budget" min="0">
+
+        <button onclick="saveBudget()">Save Budget</button>
+
+        <div class="budget-summary">
+            <div>
+                <h4>Total Budget</h4>
+                <p id="totalBudget">₹0</p>
+            </div>
+            <div>
+                <h4>Total Spent</h4>
+                <p id="totalSpent">₹0</p>
+            </div>
+            <div>
+                <h4>Remaining Balance</h4>
+                <p id="remainingBalance">₹0</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tracker-card">
+        <h3>Add an Expense</h3>
+
+        <input type="text" id="expenseName" placeholder="Expense name">
+        <input type="number" id="expenseAmount"
+               placeholder="Amount in ₹" min="0">
+
+        <label for="expenseCategory">Category:</label>
+        <select id="expenseCategory">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="College">College</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button onclick="addExpense()">Add Expense +</button>
+    </section>
+
+    <section class="tracker-card">
+        <h3>Recent Expenses</h3>
+        <ul id="expenseList"></ul>
+    </section>
+
+    <section class="tracker-card">
+        <h3>My Savings Goal 🎯</h3>
+
+        <input type="number" id="goalInput"
+               placeholder="Enter savings goal" min="0">
+
+        <input type="number" id="savedInput"
+               placeholder="Amount saved" min="0">
+
+        <button onclick="saveGoal()">Save Goal</button>
+
+        <h4>My Savings</h4>
+        <p id="savingsAmount">₹0 / ₹0</p>
+
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+
+        <p id="progressText">0% completed</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with 💜 | DailyTrack</p>
+</footer>
+
+<script src="css/js/tracker.js"></script>
+</body>
+</html>

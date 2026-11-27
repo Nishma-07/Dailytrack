@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyTrack | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        if (localStorage.getItem("dailyTrackTheme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>DailyTrack 💜</h1>
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="todo.html">To-Do List</a>
+        <a href="tracker.html">Money Tracker</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome-section">
+        <h2 id="greeting">Hello, Welcome! 💜</h2>
+        <p id="currentDate"></p>
+        <p>Plan your day, track your progress and stay organized!</p>
+    </section>
+
+    <section class="dashboard-profile">
+        <img id="dashboardProfilePicture" alt="Profile Picture">
+        <h3 id="dashboardProfileName">Welcome to DailyTrack!</h3>
+    </section>
+
+    <section class="quote-card">
+        <h3>✨ Daily Motivation</h3>
+        <p id="dailyQuote">Believe in yourself. You are capable of amazing things!</p>
+        <p id="quoteAuthor">— DailyTrack 💜</p>
+    </section>
+
+    <section class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>Total Tasks</h3>
+            <p id="dashboardTasks">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Completed Tasks</h3>
+            <p id="dashboardCompleted">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Monthly Budget</h3>
+            <p id="dashboardBudget">₹0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Remaining Balance</h3>
+            <p id="dashboardRemaining">₹0</p>
+        </div>
+
+    </section>
+
+    <section class="dashboard-progress">
+        <h3>Your Task Progress</h3>
+        <div class="progress-bar">
+            <div id="taskProgressFill"></div>
+        </div>
+        <p id="taskProgressText">0% completed</p>
+    </section>
+
+    <section class="dashboard-links">
+        <h2>Explore DailyTrack</h2>
+
+        <div class="dashboard-card">
+            <h3>📝 To-Do List</h3>
+            <p>Organize your daily tasks.</p>
+            <a href="todo.html">Manage Tasks →</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>💰 Money Tracker</h3>
+            <p>Track expenses and savings.</p>
+            <a href="tracker.html">Track Money →</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>⚙️ Personalization</h3>
+            <p>Customize your DailyTrack experience.</p>
+            <a href="settings.html">Customize →</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with 💜 | DailyTrack</p>
+</footer>
+
+<script src="css/js/main.js"></script>
+<script src="css/js/quotes.js"></script>
+</body>
+</html>

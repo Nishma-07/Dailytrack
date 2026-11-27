@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyTrack | Settings</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        if (localStorage.getItem("dailyTrackTheme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>DailyTrack 💜</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="todo.html">To-Do List</a>
+        <a href="tracker.html">Money Tracker</a>
+        <a href="settings.html" class="active">Settings</a>
+    </nav>
+</header>
+
+<main class="settings-container">
+
+    <h2>Personalization ⚙️</h2>
+    <p>Make DailyTrack feel like yours!</p>
+
+    <section class="settings-card">
+        <h3>👤 My Profile</h3>
+
+        <div class="profile-area">
+            <img id="profilePreview"
+                 alt="Profile Picture"
+                 class="profile-picture">
+
+            <p>Choose your favourite profile picture.</p>
+
+            <input type="file" id="profileImage" accept="image/*">
+
+            <button type="button" id="savePictureButton">
+                Save Profile Picture
+            </button>
+        </div>
+
+        <hr>
+
+        <label for="userName">Your Name</label>
+        <input type="text" id="userName" placeholder="Enter your name">
+
+        <button type="button" id="saveNameButton">Save Name</button>
+    </section>
+
+    <section class="settings-card">
+        <h3>🎨 Appearance</h3>
+        <p>Choose your favourite theme.</p>
+
+        <div class="theme-options">
+            <button type="button" id="lightButton">☀️ Light Mode</button>
+            <button type="button" id="darkButton">🌙 Dark Mode</button>
+        </div>
+
+        <p id="themeMessage">Choose a theme to get started.</p>
+    </section>
+
+    <section class="settings-card">
+        <h3>💜 About DailyTrack</h3>
+        <p>DailyTrack helps you manage daily tasks, track expenses and organize your life.</p>
+        <p>Stay organized. Stay productive!</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with 💜 | DailyTrack</p>
+</footer>
+
+<script src="css/js/settings.js"></script>
+</body>
+</html>

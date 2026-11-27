@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyTrack - To-Do List</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .todo-container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .todo-card {
+            background: var(--card-bg, white);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .task-input-area {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .todo-container input,
+        .todo-container select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-width: 0;
+        }
+
+        .todo-container button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #a78bfa;
+            color: white;
+            cursor: pointer;
+        }
+
+        .todo-container button:hover {
+            opacity: 0.85;
+        }
+
+        .task-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg, #f3eefe);
+            padding: 18px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .stat-card h2 {
+            margin: 5px;
+            color: #9575cd;
+        }
+
+        .task-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .task-controls input {
+            flex: 1;
+        }
+
+        #taskList {
+            list-style: none;
+            padding: 0;
+        }
+
+        #taskList li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: var(--task-bg, #f7f3ff);
+            flex-wrap: wrap;
+        }
+
+        .task-name {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .completed-task {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .task-details {
+            font-size: 12px;
+            color: gray;
+        }
+
+        .delete-btn {
+            background: #ef7777 !important;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #e8e0f5;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        #todoProgressFill {
+            height: 100%;
+            width: 0%;
+            background: #a78bfa;
+            transition: width 0.3s;
+        }
+
+        @media(max-width: 650px) {
+            .task-input-area {
+                grid-template-columns: 1fr;
+            }
+
+            .task-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .task-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="todo.html" class="active">To-Do List</a>
+        <a href="tracker.html">Money Tracker</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main class="todo-container">
+
+    <h1>My To-Do List 💜</h1>
+    <p>Plan your day, complete your tasks and stay productive!</p>
+
+    <section class="todo-card">
+        <h2>Add a New Task</h2>
+
+        <div class="task-input-area">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your task..."
+            >
+
+            <select id="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <input type="date" id="taskDate">
+
+            <button id="addTaskButton">Add Task +</button>
+        </div>
+    </section>
+
+    <section class="task-stats">
+        <div class="stat-card">
+            <h2 id="totalTasks">0</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="completedTasks">0</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="pendingTasks">0</h2>
+            <p>Pending</p>
+        </div>
+    </section>
+
+    <section class="todo-card">
+        <h2>Task Progress</h2>
+        <div class="progress-track">
+            <div id="todoProgressFill"></div>
+        </div>
+        <p id="todoProgressText">0% completed</p>
+    </section>
+
+    <section class="todo-card">
+        <h2>My Tasks</h2>
+
+        <div class="task-controls">
+            <input
+                type="text"
+                id="searchTask"
+                placeholder="Search tasks..."
+            >
+
+            <select id="filterTasks">
+                <option value="all">All Tasks</option>
+                <option value="pending">Pending Tasks</option>
+                <option value="completed">Completed Tasks</option>
+            </select>
+        </div>
+
+        <ul id="taskList"></ul>
+        <p id="emptyMessage">No tasks yet. Add your first task! ✨</p>
+    </section>
+
+</main>
+
+<script src="css/js/todo.js"></script>
+
+</body>
+</html>

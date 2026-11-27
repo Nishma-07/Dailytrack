@@ -1,0 +1,398 @@
+
+/* DAILYTRACK - MAIN STYLES */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f5ff;
+    color: #393044;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+header {
+    background: #e9dcfa;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: #7955a8;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #59416f;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+    background: #b99ae8;
+    color: white;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+h2 {
+    color: #8561b5;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: #8561b5;
+    margin-bottom: 12px;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #d8c9ef;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    color: #393044;
+}
+
+button {
+    background: #a98bd6;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 4px 8px 0;
+}
+
+button:hover {
+    background: #8965bd;
+}
+
+.dashboard,
+.todo-container,
+.tracker-container,
+.settings-container {
+    max-width: 1000px;
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 25px;
+}
+
+.dashboard-cards,
+.task-stats,
+.budget-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.dashboard-card,
+.settings-card,
+.task-container,
+.tracker-card,
+.dashboard-progress,
+.todo-progress {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    margin: 20px 0;
+}
+
+.dashboard-card {
+    text-align: center;
+}
+
+.dashboard-card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #9270c8;
+    margin-top: 10px;
+}
+
+.dashboard-links {
+    margin-top: 35px;
+}
+
+.dashboard-links a {
+    color: #8965bd;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.progress-bar {
+    height: 13px;
+    width: 100%;
+    background: #e7ddf3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#taskProgressFill,
+#todoProgressFill,
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #a98bd6;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.task-container ul,
+.tracker-card ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.task-container li,
+.tracker-card li {
+    background: #f5effc;
+    padding: 13px;
+    border-radius: 9px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-container li button,
+.tracker-card li button {
+    margin-left: auto;
+}
+
+.task-container li input[type="checkbox"] {
+    width: auto;
+    margin: 0 8px 0 0;
+}
+
+.task-date {
+    font-size: 12px;
+    color: #806a98;
+}
+
+.budget-summary {
+    margin-top: 20px;
+}
+
+.budget-summary > div {
+    background: #f5effc;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.settings-container {
+    text-align: center;
+}
+
+.settings-card {
+    text-align: left;
+}
+
+.settings-card input {
+    max-width: 100%;
+}
+
+.profile-area {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.profile-picture {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #b99ae8;
+    margin: 15px auto;
+    display: block;
+    background: #eee5fa;
+}
+
+.dashboard-profile {
+    text-align: center;
+    margin: 25px auto;
+}
+
+.dashboard-profile img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #b99ae8;
+    margin: auto;
+}
+
+.dashboard-profile img:not([src]),
+.dashboard-profile img[src=""] {
+    display: none;
+}
+
+.dashboard-profile h3 {
+    margin-top: 10px;
+}
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quote-card {
+    background: linear-gradient(135deg, #e9dcfa, #f9efff);
+    padding: 25px;
+    margin: 25px auto;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.quote-card p {
+    color: #55436d;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+#quoteAuthor {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #e9dcfa;
+    color: #59416f;
+    margin-top: 40px;
+}
+
+/* DARK MODE */
+
+html.dark-mode body {
+    background: #1d1b27;
+    color: #f4efff;
+}
+
+html.dark-mode header,
+html.dark-mode footer {
+    background: #30283f;
+    color: white;
+}
+
+html.dark-mode header h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode p,
+html.dark-mode label {
+    color: #f4efff;
+}
+
+html.dark-mode nav a {
+    color: white;
+}
+
+html.dark-mode nav a:hover,
+html.dark-mode nav a.active {
+    background: #8064a7;
+}
+
+html.dark-mode .dashboard-card,
+html.dark-mode .settings-card,
+html.dark-mode .task-container,
+html.dark-mode .tracker-card,
+html.dark-mode .dashboard-progress,
+html.dark-mode .todo-progress {
+    background: #30283f;
+    color: white;
+}
+
+html.dark-mode input,
+html.dark-mode select {
+    background: #453b56;
+    color: white;
+    border-color: #76658e;
+}
+
+html.dark-mode input::placeholder {
+    color: #d1c5df;
+}
+
+html.dark-mode .task-container li,
+html.dark-mode .tracker-card li,
+html.dark-mode .budget-summary > div {
+    background: #453b56;
+    color: white;
+}
+
+html.dark-mode .quote-card {
+    background: #30283f;
+}
+
+html.dark-mode .quote-card p {
+    color: #f4efff;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px 8px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    .dashboard-cards,
+    .task-stats,
+    .budget-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-options {
+        flex-direction: column;
+    }
+}
